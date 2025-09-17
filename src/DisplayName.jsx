@@ -4,16 +4,13 @@ export default function DisplayName() {
   const [lastName, setLastName] = useState("");
   const [firstName, setFirstName] = useState("");
   const [name, setName] = useState("");
-  const [error, setError] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!firstName.trim() || !lastName.trim()) {
-      setError("Both fields are required.");
       return;
     }
-    setName(`${firstName} ${lastName}`);  // Build full name
-    setError("");                         // Clear error
+    setName(`${firstName} ${lastName}`);  // Build full name                         // Clear error
   };
 
   return (
@@ -26,6 +23,7 @@ export default function DisplayName() {
           value={firstName}
           id="firstname"
           onChange={(e) => setFirstName(e.target.value)}
+          required
         />
         <br />
         <label htmlFor="lastname">Last Name: </label>
@@ -34,12 +32,13 @@ export default function DisplayName() {
           value={lastName}
           id="lastname"
           onChange={(e) => setLastName(e.target.value)}
+          required
         />
         <br />
         <button type="submit">Submit</button>
       </form>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      
       {name && <p>Full Name: {name}</p>}
     </div>
   );
